@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RRS Brand Blueprint — Reliable Roofing Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ── Reset & base ─────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --green:       #8DC63F;
+    --green-dark:  #6BA02E;
+    --green-light: #AEDD6A;
+    --black:       #1A1A1A;
+    --charcoal:    #2C2C2C;
+    --muted:       #5C5C5C;
+    --border:      #D4D4D4;
+    --surface:     #F2F2F2;
+    --white:       #FFFFFF;
+    --lora: 'Lora', serif;
+    --pop:  'Poppins', sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--pop);
+    background: var(--surface);
+    color: var(--black);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ── Layout ───────────────────────────────────────────────── */
+  .page { max-width: 900px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* ── Cover ────────────────────────────────────────────────── */
+  .cover {
+    background: var(--black);
+    margin: 0 -24px;
+    padding: 56px 24px 48px;
+    border-bottom: 3px solid var(--green);
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    right: -60px; top: -60px;
+    width: 320px; height: 320px;
+    border: 40px solid rgba(141,198,63,0.06);
+    border-radius: 50%;
+  }
+  .cover-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+  .logo-mark {
+    width: 32px; height: 32px;
+    background: var(--green);
+    border-radius: 5px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--pop);
+    font-weight: 700; font-size: 13px;
+    color: var(--black);
+    flex-shrink: 0;
+  }
+  .cover-company { display: flex; flex-direction: column; }
+  .cover-name { font-size: 11px; font-weight: 600; letter-spacing: .1em; color: #9CA3AF; text-transform: uppercase; }
+  .cover-sub  { font-family: var(--lora); font-style: italic; font-size: 13px; color: var(--green); }
+  .cover h1 {
+    font-family: var(--lora);
+    font-size: clamp(36px, 6vw, 54px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.05;
+    letter-spacing: -.02em;
+    margin-bottom: 12px;
+  }
+  .cover-tags {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px;
+  }
+  .tag {
+    font-size: 11px; font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 3px;
+    background: rgba(255,255,255,0.07);
+    color: #9CA3AF;
+    border: 0.5px solid rgba(255,255,255,0.1);
+  }
+  .cover-version {
+    position: absolute; top: 24px; right: 24px;
+    font-size: 11px; color: #555;
+  }
+
+  /* ── Nav ──────────────────────────────────────────────────── */
+  .sticky-nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--black);
+    border-bottom: 1.5px solid var(--green);
+    padding: 0 24px;
+    margin: 0 -24px;
+    display: flex; gap: 0; overflow-x: auto;
+  }
+  .sticky-nav a {
+    font-size: 11px; font-weight: 500; letter-spacing: .06em;
+    text-transform: uppercase;
+    color: #777;
+    text-decoration: none;
+    padding: 12px 14px;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color 150ms, border-color 150ms;
+  }
+  .sticky-nav a:hover { color: var(--green); border-bottom-color: var(--green); }
+
+  /* ── Section chrome ───────────────────────────────────────── */
+  .section { padding-top: 52px; }
+  .section-label {
+    font-size: 10px; font-weight: 600;
+    letter-spacing: .14em; text-transform: uppercase;
+    color: var(--green-dark);
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-family: var(--lora);
+    font-size: 26px; font-weight: 700;
+    color: var(--black);
+    line-height: 1.2;
+    margin-bottom: 6px;
+    letter-spacing: -.01em;
+  }
+  .section-desc {
+    font-size: 13px; color: var(--muted);
+    margin-bottom: 28px;
+    max-width: 600px;
+  }
+  .section-rule {
+    height: 0.5px;
+    background: var(--border);
+    margin-bottom: 28px;
+  }
+
+  /* ── Alert boxes ──────────────────────────────────────────── */
+  .alert {
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-top: 20px;
+    border-left: 3px solid;
+    font-size: 13px; line-height: 1.6;
+  }
+  .alert strong { display: block; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 4px; font-weight: 600; }
+  .alert-warn { background: #FFF8E1; border-color: #B45309; }
+  .alert-warn strong { color: #B45309; }
+  .alert-info { background: #EFF6FF; border-color: #1D4ED8; }
+  .alert-info strong { color: #1D4ED8; }
+  .alert-green { background: #F0FAE6; border-color: var(--green-dark); }
+  .alert-green strong { color: var(--green-dark); }
+
+  /* ── 01 PALETTE ───────────────────────────────────────────── */
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .palette-col-title {
+    font-size: 11px; font-weight: 600; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .swatch-stack { display: flex; flex-direction: column; gap: 6px; }
+  .swatch-card {
+    background: var(--white);
+    border: 0.5px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    display: flex; align-items: center; gap: 10px;
+    cursor: pointer;
+    transition: box-shadow 150ms;
+    position: relative;
+  }
+  .swatch-card:hover { box-shadow: 0 0 0 2px var(--green); }
+  .swatch-dot {
+    width: 32px; height: 32px;
+    border-radius: 6px;
+    flex-shrink: 0;
+    border: 0.5px solid rgba(0,0,0,0.08);
+  }
+  .swatch-info { flex: 1; min-width: 0; }
+  .swatch-name { font-size: 12px; font-weight: 600; color: var(--black); }
+  .swatch-hex  { font-size: 11px; font-family: monospace; color: var(--muted); }
+  .swatch-rgb  { font-size: 10px; color: #999; }
+  .swatch-badge {
+    font-size: 9px; font-weight: 600;
+    padding: 2px 7px; border-radius: 3px;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .badge-aa   { background: #DCFCE7; color: #166534; }
+  .badge-warn { background: #FFF8E1; color: #B45309; }
+  .badge-dec  { background: var(--surface); color: var(--muted); }
+  .copy-toast {
+    display: none;
+    position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+    background: var(--black); color: var(--white);
+    font-size: 10px; padding: 3px 8px; border-radius: 3px;
+  }
+  .swatch-card:active .copy-toast { display: block; }
+
+  /* ── 02 TYPE SCALE ────────────────────────────────────────── */
+  .type-scale { display: flex; flex-direction: column; gap: 4px; }
+  .type-row {
+    background: var(--white);
+    border: 0.5px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    display: grid;
+    grid-template-columns: 100px 1fr auto;
+    align-items: center;
+    gap: 16px;
+  }
+  .type-meta { }
+  .type-tag  { font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--green-dark); }
+  .type-info { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .type-spec { font-size: 10px; font-family: monospace; color: #999; text-align: right; white-space: nowrap; }
+
+  /* ── 03 UI LOGIC ──────────────────────────────────────────── */
+  .rules-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .rule-card {
+    background: var(--white);
+    border: 0.5px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    border-left: 3px solid var(--border);
+  }
+  .rule-card.interactive { border-left-color: var(--green-dark); }
+  .rule-card.static-rule { border-left-color: var(--border); }
+  .rule-type { font-size: 9px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .rule-card.interactive .rule-type { color: var(--green-dark); }
+  .rule-element { font-size: 13px; font-weight: 600; color: var(--black); margin-bottom: 6px; }
+  .rule-desc { font-size: 12px; color: var(--muted); line-height: 1.55; }
+
+  /* ── 04 GRID ──────────────────────────────────────────────── */
+  .grid-panels { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid-panel {
+    background: var(--white);
+    border: 0.5px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .grid-panel-head {
+    padding: 12px 16px;
+    border-bottom: 0.5px solid var(--border);
+    font-size: 12px; font-weight: 600; color: var(--black);
+  }
+  .grid-panel-body { padding: 16px; }
+  .grid-specs { font-size: 12px; color: var(--muted); line-height: 1.9; margin-top: 12px; }
+  .grid-specs strong { color: var(--black); }
+
+  /* Web grid diagram */
+  .web-grid-diagram {
+    display: flex;
+    height: 48px;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 0.5px solid var(--border);
+  }
+  .wg-margin { background: rgba(141,198,63,0.2); flex: 0 0 8%; }
+  .wg-cols { flex: 1; display: flex; gap: 2px; padding: 0 2px; }
+  .wg-col { flex: 1; background: rgba(26,26,26,0.1); border-radius: 1px; }
+
+  /* Social safe zone diagrams */
+  .social-frames { display: flex; gap: 12px; align-items: flex-start; }
+  .social-frame-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .social-frame-label { font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .social-frame {
+    width: 100%;
+    background: var(--charcoal);
+    border-radius: 6px;
+    position: relative;
+    overflow: hidden;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 12px;
+  }
+  .sf-post  { aspect-ratio: 3/4; }   /* 1080x1440 */
+  .sf-story { aspect-ratio: 9/16; }  /* 1080x1920 */
+  .sf-safe {
+    position: absolute;
+    inset: 6%;
+    border: 1px dashed rgba(141,198,63,0.4);
+    border-radius: 3px;
+    pointer-events: none;
+  }
+  .sf-bar { position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: var(--green); }
+  .sf-logo {
+    position: absolute; top: 10px; left: 10px;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .sf-logo-mark {
+    width: 18px; height: 18px;
+    background: var(--green); border-radius: 2px;
+    font-size: 8px; font-weight: 700; color: var(--black);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .sf-logo-text { font-size: 7px; font-weight: 600; color: rgba(255,255,255,0.8); line-height: 1.2; }
+  .sf-headline { font-family: var(--lora); font-size: 13px; font-weight: 700; color: var(--white); line-height: 1.2; margin-bottom: 4px; }
+  .sf-headline span { color: var(--green); }
+  .sf-body { font-size: 8px; color: rgba(255,255,255,0.65); line-height: 1.4; }
+  .sf-specs { font-size: 10px; color: var(--muted); line-height: 1.8; }
+  .sf-specs strong { color: var(--black); }
+
+  /* ── 05 COMPONENTS ────────────────────────────────────────── */
+  /* Buttons */
+  .btn-demo {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+  }
+  .btn-demo.light { background: var(--surface); border: 0.5px solid var(--border); }
+  .btn-demo.dark  { background: var(--black); }
+  .btn-demo-label {
+    width: 100%; font-size: 10px; font-weight: 500; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 4px;
+  }
+  .btn-demo.dark .btn-demo-label { color: #555; }
+  .btn-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .btn-state-label { font-size: 9px; color: var(--muted); }
+  .btn-demo.dark .btn-state-label { color: #555; }
+
+  .btn-primary {
+    background: var(--green); color: var(--black);
+    font-family: var(--pop); font-weight: 700; font-size: 13px;
+    padding: 10px 22px; border-radius: 4px; border: none;
+    cursor: pointer; transition: background 150ms ease;
+    white-space: nowrap;
+  }
+  .btn-primary:hover { background: var(--green-dark); color: var(--white); }
+  .btn-primary.hover-state { background: var(--green-dark); color: var(--white); }
+  .btn-primary.disabled-state {
+    background: #333; color: #555; cursor: not-allowed;
+  }
+  .btn-ghost {
+    background: transparent; color: var(--green-dark);
+    font-family: var(--pop); font-weight: 500; font-size: 13px;
+    padding: 9px 22px; border-radius: 4px;
+    border: 1.5px solid var(--green-dark);
+    cursor: pointer; transition: background 150ms ease, border-color 150ms;
+    white-space: nowrap;
+  }
+  .btn-ghost:hover { background: rgba(107,160,46,0.1); }
+  .btn-ghost.hover-state { background: rgba(107,160,46,0.1); }
+  .btn-ghost.dark-variant { color: var(--white); border-color: var(--white); }
+
+  /* Nav demo */
+  .nav-demo {
+    border-radius: 8px; overflow: hidden;
+    margin-bottom: 8px;
+  }
+  .nav-bar {
+    display: flex; align-items: center;
+    padding: 0 16px;
+    height: 52px;
+    gap: 0;
+  }
+  .nav-bar.light { background: var(--white); border: 0.5px solid var(--border); }
+  .nav-bar.dark  { background: var(--black); }
+  .nav-logo { display: flex; align-items: center; gap: 8px; margin-right: auto; }
+  .nav-logo-mark {
+    width: 24px; height: 24px; background: var(--green); border-radius: 3px;
+    font-size: 10px; font-weight: 700; color: var(--black);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .nav-logo-name { font-size: 13px; font-weight: 700; }
+  .nav-bar.light .nav-logo-name { color: var(--black); }
+  .nav-bar.dark  .nav-logo-name { color: var(--white); }
+  .nav-links { display: flex; gap: 2px; margin-right: 12px; }
+  .nav-link {
+    font-size: 12px; font-weight: 500;
+    padding: 6px 10px; border-radius: 3px;
+    text-decoration: none;
+    position: relative;
+  }
+  .nav-bar.light .nav-link         { color: var(--black); }
+  .nav-bar.dark  .nav-link         { color: rgba(255,255,255,0.7); }
+  .nav-bar.light .nav-link.active  { color: var(--green-dark); }
+  .nav-bar.dark  .nav-link.active  { color: var(--green); }
+  .nav-link.active::after {
+    content: '';
+    position: absolute; bottom: 0; left: 10px; right: 10px;
+    height: 2px; border-radius: 1px;
+  }
+  .nav-bar.light .nav-link.active::after { background: var(--green-dark); }
+  .nav-bar.dark  .nav-link.active::after { background: var(--green); }
+  .nav-cta {
+    background: var(--green); color: var(--black);
+    font-size: 12px; font-weight: 700;
+    padding: 7px 16px; border-radius: 3px;
+    text-decoration: none; white-space: nowrap;
+  }
+  .nav-label { font-size: 10px; color: var(--muted); padding: 6px 0 0; }
+
+  /* Service cards */
+  .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .service-card {
+    border-radius: 8px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card.light {
+    background: var(--white);
+    border: 0.5px solid var(--border);
+  }
+  .service-card.dark-card {
+    background: var(--black);
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px; background: var(--green);
+  }
+  .card-icon {
+    width: 28px; height: 28px; background: var(--green);
+    border-radius: 5px; margin-bottom: 14px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .card-icon svg { width: 14px; height: 14px; fill: var(--black); }
+  .card-title { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+  .service-card.light .card-title { color: var(--black); }
+  .service-card.dark-card .card-title { color: var(--white); }
+  .card-desc { font-size: 12px; line-height: 1.55; margin-bottom: 14px; }
+  .service-card.light .card-desc { color: var(--muted); }
+  .service-card.dark-card .card-desc { color: #9CA3AF; }
+  .card-cta { font-size: 12px; font-weight: 600; text-decoration: none; }
+  .service-card.light .card-cta { color: var(--green-dark); }
+  .service-card.dark-card .card-cta { color: var(--green); }
+
+  /* CTA strip */
+  .cta-strip {
+    background: var(--black);
+    border-radius: 8px;
+    padding: 28px 28px;
+    display: flex; align-items: center; gap: 24px;
+    border-left: 4px solid var(--green);
+    margin-bottom: 8px;
+  }
+  .cta-strip-text { flex: 1; }
+  .cta-strip-text h3 { font-family: var(--lora); font-size: 20px; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+  .cta-strip-text p { font-size: 13px; color: #9CA3AF; }
+  .cta-strip-phone { font-size: 16px; font-weight: 600; color: var(--green); margin-top: 8px; }
+  .cta-strip-hours { font-size: 11px; color: #555; }
+
+  /* Form inputs */
+  .form-demo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .form-field { display: flex; flex-direction: column; gap: 6px; }
+  .form-label-text { font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .form-input {
+    width: 100%; padding: 10px 14px;
+    font-family: var(--pop); font-size: 13px;
+    border-radius: 6px; outline: none;
+    transition: border-color 150ms, box-shadow 150ms;
+  }
+  .form-input.default { background: var(--white); border: 0.8px solid var(--border); color: #aaa; }
+  .form-input.focused {
+    background: var(--white);
+    border: 1.5px solid var(--green-dark);
+    color: var(--black);
+    box-shadow: 0 0 0 3px rgba(107,160,46,0.15);
+  }
+  .form-textarea { width: 100%; padding: 12px 14px; min-height: 80px; font-family: var(--pop); font-size: 13px; border-radius: 6px; border: 0.8px solid var(--border); color: #aaa; resize: none; }
+  .form-note { font-size: 10px; color: #aaa; text-align: center; }
+
+  /* ── 06 CSS TOKENS ────────────────────────────────────────── */
+  .token-table {
+    width: 100%; border-collapse: collapse;
+    background: var(--white);
+    border: 0.5px solid var(--border);
+    border-radius: 10px; overflow: hidden;
+    font-size: 12px;
+  }
+  .token-table th {
+    font-size: 9px; font-weight: 600; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--muted);
+    padding: 10px 14px; text-align: left;
+    background: var(--surface);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .token-table td { padding: 8px 14px; border-bottom: 0.5px solid #F0F0F0; vertical-align: middle; }
+  .token-table tr:last-child td { border-bottom: none; }
+  .token-table tr:nth-child(even) td { background: #FAFAFA; }
+  .token-name { font-family: monospace; font-size: 12px; color: #1D4ED8; }
+  .token-val  { font-family: monospace; font-size: 12px; color: var(--black); }
+  .token-dot  { width: 14px; height: 14px; border-radius: 3px; display: inline-block; vertical-align: middle; border: 0.5px solid rgba(0,0,0,0.08); }
+  .token-note { color: var(--muted); }
+  .token-section-row td { background: var(--surface) !important; font-size: 9px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 6px 14px; }
+
+  /* ── Footer ───────────────────────────────────────────────── */
+  .doc-footer {
+    margin-top: 60px;
+    padding: 28px 0 0;
+    border-top: 0.5px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 8px;
+  }
+  .doc-footer p { font-size: 11px; color: #aaa; }
+
+  /* ── Print ────────────────────────────────────────────────── */
+  @media print {
+    body { background: white; }
+    .sticky-nav { display: none; }
+    .section { page-break-inside: avoid; }
+    .cover { margin: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- COVER -->
+  <div class="cover">
+    <span class="cover-version">v1.0 · April 2026</span>
+    <div class="cover-meta">
+      <div class="logo-mark">R</div>
+      <div class="cover-company">
+        <span class="cover-name">Reliable Roofing Services</span>
+        <span class="cover-sub">Visual Identity &amp; Design System</span>
+      </div>
+    </div>
+    <h1>Brand Blueprint</h1>
+    <div class="cover-tags">
+      <span class="tag">Colour System</span>
+      <span class="tag">Typography</span>
+      <span class="tag">UI Logic</span>
+      <span class="tag">Grid &amp; Social Formats</span>
+      <span class="tag">Component Library</span>
+      <span class="tag">CSS Tokens</span>
+      <span class="tag">Shopify Ready</span>
+    </div>
+  </div>
+
+  <!-- STICKY NAV -->
+  <nav class="sticky-nav">
+    <a href="#palette">01 Palette</a>
+    <a href="#type">02 Type</a>
+    <a href="#logic">03 UI Logic</a>
+    <a href="#grid">04 Grid</a>
+    <a href="#components">05 Components</a>
+    <a href="#tokens">06 Tokens</a>
+  </nav>
+
+  <!-- ── 01 COLOUR PALETTE ─────────────────────────────────── -->
+  <section class="section" id="palette">
+    <div class="section-label">01</div>
+    <h2 class="section-title">Core Palette</h2>
+    <p class="section-desc">3-tier colour system. Click any swatch to copy the hex value. WCAG 2.1 AA compliance notes are included per colour.</p>
+    <div class="section-rule"></div>
+
+    <div class="palette-grid">
+      <!-- Primary -->
+      <div>
+        <div class="palette-col-title">Primary</div>
+        <div class="swatch-stack">
+          <div class="swatch-card" onclick="copyHex('#8DC63F', this)">
+            <div class="swatch-dot" style="background:#8DC63F;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Brand Green</div>
+              <div class="swatch-hex">#8DC63F</div>
+              <div class="swatch-rgb">RGB 141 198 63</div>
+            </div>
+            <span class="swatch-badge badge-warn">Dark bg only</span>
+            <span class="copy-toast">Copied!</span>
+          </div>
+          <div class="swatch-card" onclick="copyHex('#1A1A1A', this)">
+            <div class="swatch-dot" style="background:#1A1A1A;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Near Black</div>
+              <div class="swatch-hex">#1A1A1A</div>
+              <div class="swatch-rgb">RGB 26 26 26</div>
+            </div>
+            <span class="swatch-badge badge-aa">AAA ✓</span>
+            <span class="copy-toast">Copied!</span>
+          </div>
+          <div class="swatch-card" onclick="copyHex('#FFFFFF', this)">
+            <div class="swatch-dot" style="background:#FFFFFF; border:0.5px solid #ddd;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">White</div>
+              <div class="swatch-hex">#FFFFFF</div>
+              <div class="swatch-rgb">RGB 255 255 255</div>
+            </div>
+            <span class="swatch-badge badge-aa">AA ✓</span>
+            <span class="copy-toast">Copied!</span>
+          </div>
+        </div>
+      </div>
+      <!-- Secondary -->
+      <div>
+        <div class="palette-col-title">Secondary</div>
+        <div class="swatch-stack">
+          <div class="swatch-card" onclick="copyHex('#6BA02E', this)">
+            <div class="swatch-dot" style="background:#6BA02E;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Green Dark</div>
+              <div class="swatch-hex">#6BA02E</div>
+              <div class="swatch-rgb">RGB 107 160 46</div>
+            </div>
+            <span class="swatch-badge badge-aa">AA ✓</span>
+            <span class="copy-toast">Copied!</span>
+          </div>
+          <div class="swatch-card" onclick="copyHex('#2C2C2C', this)">
+            <div class="swatch-dot" style="background:#2C2C2C;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Charcoal</div>
+              <div class="swatch-hex">#2C2C2C</div>
+              <div class="swatch-rgb">RGB 44 44 44</div>
+            </div>
+            <span class="swatch-badge badge-aa">AAA ✓</span>
+            <span class="copy-toast">Copied!</span>
+          </div>
+          <div class="swatch-card" onclick="copyHex('#F0F0F0', this)">
+            <div class="swatch-dot" style="background:#F0F0F0; border:0.5px solid #ddd;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Surface Grey</div>
+              <div class="swatch-hex">#F0F0F0</div>
+              <div class="swatch-rgb">RGB 240 240 240</div>
+            </div>
+            <span class="swatch-badge badge-aa">AA ✓</span>
+            <span class="copy-toast">Copied!</span>
+          </div>
+        </div>
+      </div>
+      <!-- Utility -->
+      <div>
+        <div class="palette-col-title">Utility</div>
+        <div class="swatch-stack">
+          <div class="swatch-card" onclick="copyHex('#5C5C5C', this)">
+            <div class="swatch-dot" style="background:#5C5C5C;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Body Muted</div>
+              <div class="swatch-hex">#5C5C5C</div>
+              <div class="swatch-rgb">RGB 92 92 92</div>
+            </div>
+            <span class="swatch-badge badge-aa">AA ✓</span>
+            <span class="copy-toast">Copied!</span>
+          </div>
+          <div class="swatch-card" onclick="copyHex('#D4D4D4', this)">
+            <div class="swatch-dot" style="background:#D4D4D4; border:0.5px solid #ccc;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Border</div>
+              <div class="swatch-hex">#D4D4D4</div>
+              <div class="swatch-rgb">RGB 212 212 212</div>
+            </div>
+            <span class="swatch-badge badge-dec">Decorative</span>
+            <span class="copy-toast">Copied!</span>
+          </div>
+          <div class="swatch-card" onclick="copyHex('#AEDD6A', this)">
+            <div class="swatch-dot" style="background:#AEDD6A; border:0.5px solid #ccc;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Green Light</div>
+              <div class="swatch-hex">#AEDD6A</div>
+              <div class="swatch-rgb">RGB 174 221 106</div>
+            </div>
+            <span class="swatch-badge badge-warn">Accent only</span>
+            <span class="copy-toast">Copied!</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert alert-warn">
+      <strong>WCAG 2.1 AA — Critical</strong>
+      Brand Green (#8DC63F) on white = 2.6:1 — fails AA at all sizes. Never use as text on a light background. Use exclusively on dark backgrounds (#1A1A1A, #2C2C2C) or as graphic/icon fills. Green Dark (#6BA02E) on white = 4.6:1 — passes AA. Use this for any green text on light surfaces.
+    </div>
+  </section>
+
+  <!-- ── 02 TYPE SCALE ──────────────────────────────────────── -->
+  <section class="section" id="type">
+    <div class="section-label">02</div>
+    <h2 class="section-title">Type Scale</h2>
+    <p class="section-desc">Lora (serif) for H1 and H2. Poppins for H3, body, labels and UI. Major Third scale (×1.250) from 16px base. Both fonts are Google Fonts — free for web and print.</p>
+    <div class="section-rule"></div>
+
+    <div class="type-scale">
+      <div class="type-row">
+        <div class="type-meta">
+          <div class="type-tag">H1</div>
+          <div class="type-info">Lora 700<br>Sentence case</div>
+        </div>
+        <div style="font-family:var(--lora); font-size:36px; font-weight:700; letter-spacing:-.02em; line-height:1.05; color:var(--black);">Roofing you can rely on</div>
+        <div class="type-spec">36px / 1.05lh<br>16 × 1.25³</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">
+          <div class="type-tag">H2</div>
+          <div class="type-info">Lora 600<br>Sentence case</div>
+        </div>
+        <div style="font-family:var(--lora); font-size:26px; font-weight:600; letter-spacing:-.01em; line-height:1.15; color:var(--black);">Our services</div>
+        <div class="type-spec">26px / 1.15lh<br>16 × 1.25²</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">
+          <div class="type-tag">H3</div>
+          <div class="type-info">Poppins 600<br>Sentence case</div>
+        </div>
+        <div style="font-family:var(--pop); font-size:20px; font-weight:600; line-height:1.3; color:var(--black);">Flat roof installations</div>
+        <div class="type-spec">20px / 1.3lh<br>16 × 1.25¹</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">
+          <div class="type-tag">Body</div>
+          <div class="type-info">Poppins 400</div>
+        </div>
+        <div style="font-family:var(--pop); font-size:16px; font-weight:400; line-height:1.65; color:var(--black);">Providing durable, reliable roofing across Essex for homeowners and businesses.</div>
+        <div class="type-spec">16px / 1.65lh<br>Base</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">
+          <div class="type-tag">Label</div>
+          <div class="type-info">Poppins 500<br>Uppercase</div>
+        </div>
+        <div style="font-family:var(--pop); font-size:12px; font-weight:500; letter-spacing:.08em; text-transform:uppercase; color:var(--muted);">Free quote · Chelmsford, Essex</div>
+        <div class="type-spec">12px / 1.4lh<br>16 ÷ 1.25</div>
+      </div>
+    </div>
+
+    <div class="alert alert-info" style="margin-top:16px;">
+      <strong>Social Media Typography Rule</strong>
+      All social post headlines must use Lora 700 only — this single change will unify the existing content grid immediately. Body copy on posts: Poppins 400, white, max 2–3 lines. No other weights or families permitted on social assets.
+    </div>
+  </section>
+
+  <!-- ── 03 UI LOGIC ────────────────────────────────────────── -->
+  <section class="section" id="logic">
+    <div class="section-label">03</div>
+    <h2 class="section-title">UI Logic</h2>
+    <p class="section-desc">Explicit rules for interactive vs static elements. These prevent the most common brand inconsistencies.</p>
+    <div class="section-rule"></div>
+
+    <div class="rules-grid">
+      <div class="rule-card interactive">
+        <div class="rule-type">Interactive — Primary CTA</div>
+        <div class="rule-element">Button — Primary</div>
+        <div class="rule-desc">#8DC63F fill · #1A1A1A label · Poppins Bold 14px · 4px radius. Reserved for "Get a Quote" and "Request Callback". Max 1 per viewport section. Use on dark backgrounds only.</div>
+      </div>
+      <div class="rule-card interactive">
+        <div class="rule-type">Interactive — Secondary CTA</div>
+        <div class="rule-element">Button — Ghost</div>
+        <div class="rule-desc">Light bg: transparent fill · #6BA02E 1.5px stroke and label. Dark bg: white stroke and label. Never use Brand Green stroke on a dark background section.</div>
+      </div>
+      <div class="rule-card interactive">
+        <div class="rule-type">Interactive — Hover / Focus</div>
+        <div class="rule-element">Button states</div>
+        <div class="rule-desc">Primary hover: fill darkens to #6BA02E, label goes white. Ghost hover: #6BA02E at 10% opacity fill. Transition: background 150ms ease. Focus ring: 2px offset · #8DC63F.</div>
+      </div>
+      <div class="rule-card interactive">
+        <div class="rule-type">Interactive — Navigation</div>
+        <div class="rule-element">Nav links</div>
+        <div class="rule-desc">Near-black on white nav · white on dark nav. Hover: #6BA02E underline (2px, 3px offset). Active page: #6BA02E text at weight 600. No green backgrounds on nav items.</div>
+      </div>
+      <div class="rule-card static-rule">
+        <div class="rule-type">Static — Section Backgrounds</div>
+        <div class="rule-element">Page sections</div>
+        <div class="rule-desc">Permitted fills: #FFFFFF · #F0F0F0 · #1A1A1A · #2C2C2C. Alternate light/dark sections for rhythm. Brand Green (#8DC63F) is never a full-section background fill.</div>
+      </div>
+      <div class="rule-card static-rule">
+        <div class="rule-type">Static — Accents</div>
+        <div class="rule-element">Dividers, icons, highlights</div>
+        <div class="rule-desc">Brand Green used for icon fills, stat callouts, 3px top bar accents on cards, and underline accents on headings. Not for decorative shapes or card backgrounds.</div>
+      </div>
+      <div class="rule-card static-rule">
+        <div class="rule-type">Static — Text on light bg</div>
+        <div class="rule-element">Body copy</div>
+        <div class="rule-desc">Primary: #1A1A1A. Muted/sub-copy: #5C5C5C. Any green text on light surfaces: #6BA02E only — never #8DC63F. No red, blue, or orange in brand copy.</div>
+      </div>
+      <div class="rule-card static-rule">
+        <div class="rule-type">Static — Social Overlays</div>
+        <div class="rule-element">Post text / chips</div>
+        <div class="rule-desc">Photo overlay: #1A1A1A at 75% opacity. Headline: white or Brand Green. Stat/label chips: #8DC63F fill · #1A1A1A text. Logo always top-left, within safe zone.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 04 GRID & SOCIAL FORMATS ───────────────────────────── -->
+  <section class="section" id="grid">
+    <div class="section-label">04</div>
+    <h2 class="section-title">Grid &amp; Social Formats</h2>
+    <p class="section-desc">Web 12-column grid spec and updated social safe zone layouts for feed posts and stories/reels.</p>
+    <div class="section-rule"></div>
+
+    <div class="grid-panels" style="margin-bottom:12px;">
+      <!-- Web -->
+      <div class="grid-panel">
+        <div class="grid-panel-head">Web — 12-column</div>
+        <div class="grid-panel-body">
+          <div class="web-grid-diagram">
+            <div class="wg-margin"></div>
+            <div class="wg-cols">
+              <div class="wg-col"></div><div class="wg-col"></div><div class="wg-col"></div>
+              <div class="wg-col"></div><div class="wg-col"></div><div class="wg-col"></div>
+              <div class="wg-col"></div><div class="wg-col"></div><div class="wg-col"></div>
+              <div class="wg-col"></div><div class="wg-col"></div><div class="wg-col"></div>
+            </div>
+            <div class="wg-margin"></div>
+          </div>
+          <div class="grid-specs">
+            <strong>Max width:</strong> 1200px<br>
+            <strong>Margin:</strong> 24px (16px mobile)<br>
+            <strong>Columns:</strong> 12 · <strong>Gutters:</strong> 16px<br>
+            <strong>Body text max:</strong> 8 of 12 cols<br>
+            <strong>Breakpoints:</strong> 375 / 768 / 1024 / 1280px
+          </div>
+        </div>
+      </div>
+
+      <!-- Social formats side by side -->
+      <div class="grid-panel">
+        <div class="grid-panel-head">Social — Safe Zone Formats</div>
+        <div class="grid-panel-body">
+          <div class="social-frames">
+
+            <!-- Feed post 4:5 -->
+            <div class="social-frame-wrap">
+              <div class="social-frame sf-post">
+                <div class="sf-safe"></div>
+                <div class="sf-bar"></div>
+                <div class="sf-logo">
+                  <div class="sf-logo-mark">R</div>
+                  <div class="sf-logo-text">Reliable<br>Roofing</div>
+                </div>
+                <div class="sf-headline">Most roofers say<br>they're <span>reliable.</span></div>
+                <div class="sf-body">Here's how we prove it every time.</div>
+              </div>
+              <div class="sf-specs">
+                <strong>Feed post</strong><br>
+                1080 × 1440px<br>
+                Safe: 960 × 1280px<br>
+                (80px each side)
+              </div>
+            </div>
+
+            <!-- Story/Reel 9:16 -->
+            <div class="social-frame-wrap">
+              <div class="social-frame sf-story">
+                <div class="sf-safe"></div>
+                <div class="sf-bar"></div>
+                <div class="sf-logo">
+                  <div class="sf-logo-mark">R</div>
+                  <div class="sf-logo-text">Reliable<br>Roofing</div>
+                </div>
+                <div class="sf-headline">Roofing you<br>can <span>rely on.</span></div>
+                <div class="sf-body">Chelmsford &amp; Essex.<br>Free quotes available.</div>
+              </div>
+              <div class="sf-specs">
+                <strong>Story / Reel</strong><br>
+                1080 × 1920px<br>
+                Safe: 920 × 1640px<br>
+                (80px sides · 140px top/bottom)
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert alert-green">
+      <strong>Social Format Rule</strong>
+      All text, logo, and CTA elements must sit within the safe zone — platforms crop outside this area on some placements. Background photography bleeds to the full canvas edge. The 6px green bar runs full-width at the very bottom of the canvas (outside the safe zone) as a brand anchor.
+    </div>
+  </section>
+
+  <!-- ── 05 COMPONENTS ──────────────────────────────────────── -->
+  <section class="section" id="components">
+    <div class="section-label">05</div>
+    <h2 class="section-title">Component Examples</h2>
+    <p class="section-desc">Live rendered components showing correct implementation. Hover buttons to see interactive states.</p>
+    <div class="section-rule"></div>
+
+    <!-- Buttons -->
+    <div style="margin-bottom:6px; font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--muted);">Buttons</div>
+    <div class="btn-demo light">
+      <div class="btn-demo-label">Light background context</div>
+      <div class="btn-wrap"><button class="btn-primary">Get a Quote</button><span class="btn-state-label">Primary · hover to preview</span></div>
+      <div class="btn-wrap"><button class="btn-primary hover-state">Get a Quote</button><span class="btn-state-label">Primary · hover state</span></div>
+      <div class="btn-wrap"><button class="btn-ghost">Learn More</button><span class="btn-state-label">Ghost · hover to preview</span></div>
+      <div class="btn-wrap"><button class="btn-ghost hover-state">Learn More</button><span class="btn-state-label">Ghost · hover state</span></div>
+    </div>
+    <div class="btn-demo dark">
+      <div class="btn-demo-label">Dark background context</div>
+      <div class="btn-wrap"><button class="btn-primary">Get a Quote</button><span class="btn-state-label">Primary · on dark</span></div>
+      <div class="btn-wrap"><button class="btn-ghost dark-variant">Learn More</button><span class="btn-state-label">Ghost · on dark</span></div>
+      <div class="btn-wrap"><button class="btn-primary disabled-state" disabled>Get a Quote</button><span class="btn-state-label">Disabled state</span></div>
+    </div>
+
+    <!-- Nav -->
+    <div style="margin:28px 0 6px; font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--muted);">Navigation</div>
+    <div class="nav-demo">
+      <div class="nav-bar light">
+        <div class="nav-logo">
+          <div class="nav-logo-mark">R</div>
+          <span class="nav-logo-name">Reliable Roofing</span>
+        </div>
+        <div class="nav-links">
+          <a href="#" class="nav-link">Home</a>
+          <a href="#" class="nav-link active">Services</a>
+          <a href="#" class="nav-link">About</a>
+          <a href="#" class="nav-link">Projects</a>
+        </div>
+        <a href="#" class="nav-cta">Get a Quote</a>
+      </div>
+    </div>
+    <div class="nav-label" style="margin-bottom:8px;">Light nav · #1A1A1A links · active = #6BA02E underline</div>
+    <div class="nav-demo">
+      <div class="nav-bar dark">
+        <div class="nav-logo">
+          <div class="nav-logo-mark">R</div>
+          <span class="nav-logo-name">Reliable Roofing</span>
+        </div>
+        <div class="nav-links">
+          <a href="#" class="nav-link">Home</a>
+          <a href="#" class="nav-link active">Services</a>
+          <a href="#" class="nav-link">About</a>
+          <a href="#" class="nav-link">Projects</a>
+        </div>
+        <a href="#" class="nav-cta">Get a Quote</a>
+      </div>
+    </div>
+    <div class="nav-label">Dark nav · white links · active = #8DC63F underline + text</div>
+
+    <!-- Service cards -->
+    <div style="margin:28px 0 6px; font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--muted);">Service Cards</div>
+    <div class="cards-grid">
+      <div class="service-card light">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+        </div>
+        <div class="card-title">Residential Roofing</div>
+        <div class="card-desc">Full installations, repairs and maintenance for homes across Essex.</div>
+        <a href="#" class="card-cta">Learn more →</a>
+      </div>
+      <div class="service-card dark-card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+        </div>
+        <div class="card-title">Commercial Roofing</div>
+        <div class="card-desc">Flat and pitched roof solutions for offices, warehouses and retail units.</div>
+        <a href="#" class="card-cta">Learn more →</a>
+      </div>
+      <div class="service-card light">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="card-title">Emergency Repairs</div>
+        <div class="card-desc">Same-day response for storm damage, leaks and urgent structural issues.</div>
+        <a href="#" class="card-cta">Learn more →</a>
+      </div>
+    </div>
+
+    <!-- CTA Strip -->
+    <div style="margin:28px 0 6px; font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--muted);">CTA Section Strip</div>
+    <div class="cta-strip">
+      <div class="cta-strip-text">
+        <h3>Ready to protect your property?</h3>
+        <p>Get a free, no-obligation quote from our team today.</p>
+        <div class="cta-strip-phone">07843 151143</div>
+        <div class="cta-strip-hours">Mon – Sat · 7am – 6pm</div>
+      </div>
+      <button class="btn-primary" style="flex-shrink:0;">Get a Free Quote</button>
+    </div>
+
+    <!-- Form inputs -->
+    <div style="margin:28px 0 6px; font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--muted);">Form Inputs</div>
+    <div style="background:var(--white); border:0.5px solid var(--border); border-radius:10px; padding:20px;">
+      <div class="form-demo">
+        <div class="form-field">
+          <div class="form-label-text">Default state</div>
+          <input class="form-input default" placeholder="Full name" readonly>
+        </div>
+        <div class="form-field">
+          <div class="form-label-text">Focused state</div>
+          <input class="form-input focused" value="Sam Barker" readonly>
+        </div>
+      </div>
+      <div class="form-field" style="margin-bottom:14px;">
+        <div class="form-label-text">Textarea</div>
+        <textarea class="form-textarea" placeholder="Describe the work needed…" readonly></textarea>
+      </div>
+      <button class="btn-primary" style="width:100%; padding:12px;">Request Free Quote</button>
+    </div>
+  </section>
+
+  <!-- ── 06 CSS TOKENS ──────────────────────────────────────── -->
+  <section class="section" id="tokens">
+    <div class="section-label">06</div>
+    <h2 class="section-title">CSS Tokens</h2>
+    <p class="section-desc">Paste the <code style="font-size:12px; background:var(--surface); padding:2px 6px; border-radius:3px; font-family:monospace;">:root</code> block into <code style="font-size:12px; background:var(--surface); padding:2px 6px; border-radius:3px; font-family:monospace;">theme.css</code>. Reference these variables throughout all Shopify section schema colour fields for plug-and-play handoff.</div>
+    <div class="section-rule"></div>
+
+    <table class="token-table">
+      <thead>
+        <tr><th>Token</th><th>Value</th><th style="width:28px;"></th><th>Usage</th></tr>
+      </thead>
+      <tbody>
+        <tr class="token-section-row"><td colspan="4">Colour</td></tr>
+        <tr><td class="token-name">--color-brand-primary</td><td class="token-val">#8DC63F</td><td><span class="token-dot" style="background:#8DC63F;"></span></td><td class="token-note">Logo, icons, CTA fill on dark bg</td></tr>
+        <tr><td class="token-name">--color-brand-primary-dark</td><td class="token-val">#6BA02E</td><td><span class="token-dot" style="background:#6BA02E;"></span></td><td class="token-note">Green text on light, hover states</td></tr>
+        <tr><td class="token-name">--color-brand-primary-light</td><td class="token-val">#AEDD6A</td><td><span class="token-dot" style="background:#AEDD6A; border:0.5px solid #ccc;"></span></td><td class="token-note">Accent only — never as text</td></tr>
+        <tr><td class="token-name">--color-neutral-900</td><td class="token-val">#1A1A1A</td><td><span class="token-dot" style="background:#1A1A1A;"></span></td><td class="token-note">Dark sections, primary text on light</td></tr>
+        <tr><td class="token-name">--color-neutral-800</td><td class="token-val">#2C2C2C</td><td><span class="token-dot" style="background:#2C2C2C;"></span></td><td class="token-note">Secondary dark backgrounds</td></tr>
+        <tr><td class="token-name">--color-neutral-500</td><td class="token-val">#5C5C5C</td><td><span class="token-dot" style="background:#5C5C5C;"></span></td><td class="token-note">Muted body copy</td></tr>
+        <tr><td class="token-name">--color-neutral-200</td><td class="token-val">#D4D4D4</td><td><span class="token-dot" style="background:#D4D4D4; border:0.5px solid #ccc;"></span></td><td class="token-note">Borders and dividers</td></tr>
+        <tr><td class="token-name">--color-neutral-100</td><td class="token-val">#F0F0F0</td><td><span class="token-dot" style="background:#F0F0F0; border:0.5px solid #ccc;"></span></td><td class="token-note">Light section backgrounds</td></tr>
+        <tr><td class="token-name">--color-neutral-000</td><td class="token-val">#FFFFFF</td><td><span class="token-dot" style="background:#FFFFFF; border:0.5px solid #ccc;"></span></td><td class="token-note">White surfaces and cards</td></tr>
+        <tr class="token-section-row"><td colspan="4">Typography</td></tr>
+        <tr><td class="token-name">--font-heading</td><td class="token-val" colspan="2">'Lora', serif</td><td class="token-note">H1 and H2 only</td></tr>
+        <tr><td class="token-name">--font-body</td><td class="token-val" colspan="2">'Poppins', sans-serif</td><td class="token-note">H3, body, labels, navigation</td></tr>
+        <tr><td class="token-name">--font-size-h1</td><td class="token-val" colspan="2">36px</td><td class="token-note">Desktop · 26px mobile</td></tr>
+        <tr><td class="token-name">--font-size-h2</td><td class="token-val" colspan="2">26px</td><td class="token-note">Desktop · 22px mobile</td></tr>
+        <tr><td class="token-name">--font-size-h3</td><td class="token-val" colspan="2">20px</td><td class="token-note">Desktop · 18px mobile</td></tr>
+        <tr><td class="token-name">--font-size-body</td><td class="token-val" colspan="2">16px</td><td class="token-note">All breakpoints</td></tr>
+        <tr><td class="token-name">--font-size-label</td><td class="token-val" colspan="2">12px</td><td class="token-note">Uppercase labels only</td></tr>
+        <tr class="token-section-row"><td colspan="4">Layout</td></tr>
+        <tr><td class="token-name">--grid-max-width</td><td class="token-val" colspan="2">1200px</td><td class="token-note">Page container</td></tr>
+        <tr><td class="token-name">--grid-margin</td><td class="token-val" colspan="2">24px</td><td class="token-note">16px on mobile</td></tr>
+        <tr><td class="token-name">--grid-gutter</td><td class="token-val" colspan="2">16px</td><td class="token-note">Between columns</td></tr>
+        <tr><td class="token-name">--radius-sm</td><td class="token-val" colspan="2">4px</td><td class="token-note">Buttons, tags</td></tr>
+        <tr><td class="token-name">--radius-md</td><td class="token-val" colspan="2">8px</td><td class="token-note">Cards, inputs</td></tr>
+        <tr><td class="token-name">--transition-default</td><td class="token-val" colspan="2">150ms ease</td><td class="token-note">All interactive states</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- FOOTER -->
+  <div class="doc-footer">
+    <p>Reliable Roofing Services · Brand Blueprint v1.0 · April 2026</p>
+    <p>Confidential — internal use only</p>
+  </div>
+
+</div>
+
+<script>
+function copyHex(hex, el) {
+  navigator.clipboard.writeText(hex).catch(() => {});
+  const toast = el.querySelector('.copy-toast');
+  toast.style.display = 'block';
+  setTimeout(() => { toast.style.display = 'none'; }, 1200);
+}
+</script>
+</body>
+</html>
